@@ -1,7 +1,11 @@
+import { useState } from 'react';
+import ListaDuvidas from './components/ListaDuvidas'
 import './App.css';
 import Header from './components/Header';
 import CardConceito from './components/CardConceito';
 function App() {
+  const [revisados, setRevisados] = useState([]);
+
   const conteudos = [
     {
       titulo: "1. Git e GitHub",
@@ -71,20 +75,39 @@ function App() {
     <>
        <Header/>
        <main className="conteudo-principal">
-        <h2> Conteúdos de estudo</h2>
-        {conteudos.map((conteudo, index) => (
-          <CardConceito
-            key={index}
-            titulo={conteudo.titulo}
-            explicacao={conteudo.explicacao}
-            exemplo={conteudo.exemplo}
-            erro={conteudo.erro}
-            correcao={conteudo.correcao}
-          />
-        ))}
-      </main>
+  <h2>Conteúdos de estudo</h2>
+
+  <div className="contador">
+    <h2>Conteúdos revisados: {revisados.length}/8</h2>
+  </div>
+
+  {conteudos.map((conteudo) => (
+    <CardConceito
+      key={conteudo.titulo}
+      titulo={conteudo.titulo}
+      explicacao={conteudo.explicacao}
+      exemplo={conteudo.exemplo}
+      erro={conteudo.erro}
+      correcao={conteudo.correcao}
+      revisado={revisados.includes(conteudo.titulo)}
+      aoMarcar={() => {
+        setRevisados((anterior) =>
+          anterior.includes(conteudo.titulo)
+            ? anterior.filter((item) => item !== conteudo.titulo)
+            : [...anterior, conteudo.titulo]
+        )
+      }}
+    />
+  ))}
+
+</main>
+<ListaDuvidas />
+
+
 <CardConceito/>
+
     </>
+
   )
 }
 
