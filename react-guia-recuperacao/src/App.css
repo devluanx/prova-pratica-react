@@ -29,3 +29,57 @@ h1{
   color: #666;
   font-size: 14px;
 }
+
+.card-conceito{
+  background-color: white;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  color:#333;
+}
+
+.card-conceito h3{
+  color: #2563a6;
+  margin-bottom: 10px;
+}
+
+.card-conceito p{
+line-height: 1.5;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.exemplo{
+  background-color: #f5f0f8;
+  padding: 12px;
+  border-radius: 5px;
+  color: #333;
+}
+
+.exemplo strong{
+  color: #2563a6;
+}
+
+.conteudo-principal{
+  padding: 20px;
+  max-width: 900px;
+  margin: 30px auto;
+}
+
+.conteudo-principal h2{
+  color: #774ae0;
+  margin-bottom: 20px;
+}
+
+.erro{
+  background-color: #fff3f3;
+  padding: 12px;
+  border-radius: 5px;
+  margin-bottom: 12px;
+  color: #333
+}
+
+.erro strong{
+  color: #b33a3a;
+}
